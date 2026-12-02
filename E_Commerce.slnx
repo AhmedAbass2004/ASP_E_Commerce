@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="E_Commerce.API/E_Commerce.API.csproj" Id="0fe3afef-9ac8-4b46-b3b0-f1446644cda2" />
+  <Project Path="E_Commerce.Application/E_Commerce.Application.csproj" Id="6701e430-38d1-43db-ad00-882e92a8e557" />
+  <Project Path="E_Commerce.Domain/E_Commerce.Domain.csproj" />
+  <Project Path="E_Commerce.Infrastructure/E_Commerce.Infrastructure.csproj" Id="3d402e7a-d168-4a79-9201-a6de687b36c2" />
+</Solution>
