@@ -16,7 +16,7 @@ namespace E_Commerce.Infrastructure.Identity.Services
 
         public async Task<Result<IdentityUserResult>> GetUserByEmailAsync(
             string email,
-            CancellationToken ct
+            CancellationToken ct = default
         )
         {
             var user = await _userManager.FindByEmailAsync(email);
@@ -29,7 +29,7 @@ namespace E_Commerce.Infrastructure.Identity.Services
         public async Task<Result<bool>> CheckPasswordAsync(
             string email,
             string password,
-            CancellationToken ct
+            CancellationToken ct = default
         )
         {
             var user = await _userManager.FindByEmailAsync(email);
@@ -41,7 +41,7 @@ namespace E_Commerce.Infrastructure.Identity.Services
 
         public async Task<Result<IdentityUserResult>> CreateUserAsync(
             RegisterDTO registerDTO,
-            CancellationToken ct
+            CancellationToken ct = default
         )
         {
             var user = new ApplicationUser
@@ -60,6 +60,19 @@ namespace E_Commerce.Infrastructure.Identity.Services
             }
 
             return new IdentityUserResult(user.Id, user.Email!, user.DisplayName, user.UserName!);
+        }
+
+        public async Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(
+            string email,
+            CancellationToken ct = default
+        )
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user is null)
+                return Error.NotFound("User.NotFound", $"User with email {email} not found.");
+
+            var roles = await _userManager.GetRolesAsync(user);
+            return roles.ToList();
         }
     }
 }

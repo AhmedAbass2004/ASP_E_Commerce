@@ -2,6 +2,7 @@
 using E_Commerce.Application.Common.Models;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.Products;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.API.Controllers
@@ -19,6 +20,7 @@ namespace E_Commerce.API.Controllers
             return ToActionResult(result);
         }
 
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDTO>> GetProduct(int id, CancellationToken ct)
         {

@@ -6,11 +6,22 @@ namespace E_Commerce.Application.Contracts
 {
     public interface IIdentityService
     {
-        Task<Result<IdentityUserResult>> GetUserByEmailAsync(string email, CancellationToken ct);
-        Task<Result<bool>> CheckPasswordAsync(string email, string password, CancellationToken ct);
+        Task<Result<IdentityUserResult>> GetUserByEmailAsync(
+            string email,
+            CancellationToken ct = default
+        );
+        Task<Result<bool>> CheckPasswordAsync(
+            string email,
+            string password,
+            CancellationToken ct = default
+        );
         Task<Result<IdentityUserResult>> CreateUserAsync(
             RegisterDTO registerDTO,
-            CancellationToken ct
+            CancellationToken ct = default
+        );
+        Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(
+            string email,
+            CancellationToken ct = default
         );
     }
 }
